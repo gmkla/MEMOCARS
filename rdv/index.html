@@ -1,10 +1,70 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MEMO CARS - حجز موعد</title>
+<meta name="theme-color" content="#0E0E0E">
 <meta property="og:title" content="MEMO CARS - احجز موعد">
 <meta property="og:description" content="صباغة وإصلاح هيكل السيارات - احجز الموعد ديالك أونلاين">
-<meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbzQiQQht8juXlxLUH6E8KBOtJg3g_HEmfk4944QvNRnB-vQPGigRfV_eAT6ms98IOI6/exec?book">
-<script>location.replace('https://script.google.com/macros/s/AKfycbzQiQQht8juXlxLUH6E8KBOtJg3g_HEmfk4944QvNRnB-vQPGigRfV_eAT6ms98IOI6/exec?book');</script>
-<style>body{margin:0;background:#0E0E0E;color:#fff;font-family:sans-serif;display:grid;place-items:center;height:100vh;text-align:center}a{color:#E31E24}</style>
-</head><body><p>كنحلّو صفحة الحجز...<br><a href="https://script.google.com/macros/s/AKfycbzQiQQht8juXlxLUH6E8KBOtJg3g_HEmfk4944QvNRnB-vQPGigRfV_eAT6ms98IOI6/exec?book">ضغط هنا إلا ما تحلّاتش</a></p></body></html>
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Cairo,sans-serif;background:#F4F4F5;color:#0E0E0E;overflow-x:hidden}
+header{background:#0E0E0E;color:#fff;padding:18px 16px;border-bottom:4px solid #E31E24;text-align:center}
+header h1{margin:0;font-size:24px;letter-spacing:2px}header small{color:#B8BCC2}
+main{max-width:560px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid #e4e4e7}h2{margin:0 0 10px;font-size:19px}
+label{display:block;font-size:13px;font-weight:700;color:#6B6E74;margin:12px 0 4px}
+input,select,textarea{width:100%;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff;color:#0E0E0E}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.day{flex:none;border:1px solid #e4e4e7;border-radius:12px;padding:8px 10px;text-align:center;min-width:62px;cursor:pointer;background:#fff;font:inherit;color:#0E0E0E}
+.day b{display:block;font-size:20px}.day small{font-size:11px;color:#6B6E74}.day.on{background:#0E0E0E;color:#fff;border-color:#0E0E0E}.day.on small{color:#B8BCC2}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.slot{border:1px solid #e4e4e7;border-radius:10px;padding:10px 0;text-align:center;cursor:pointer;background:#fff;font:inherit;font-weight:700;color:#0E0E0E}
+.slot.on{background:#E31E24;color:#fff;border-color:#E31E24}.muted{color:#6B6E74;font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font:inherit;font-weight:800;font-size:17px;background:#E31E24;color:#fff;margin-top:14px;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+.btn.wa{background:#1FA855}.btn[disabled]{opacity:.6}.err{color:#E31E24;font-weight:700;margin-top:8px}
+.ok{text-align:center}.ok .big{font-size:56px}.hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+</style></head><body>
+<header><h1 id="shop">MEMO CARS</h1><small id="tag">صباغة وإصلاح هيكل السيارات</small></header>
+<main>
+<div id="form"><div class="card"><h2>احجز موعد للسيارة ديالك</h2><div class="muted" id="note">اختار النهار والوقت، ونأكدو معاك فواتساب.</div>
+<label>النهار</label><div class="days" id="days"><span class="muted">كنحمّلو...</span></div><label>الوقت</label><div id="slots" class="muted">اختار النهار.</div></div>
+<div class="card"><label>السمية *</label><input id="name" autocomplete="name"><label>الهاتف (واتساب) *</label><input id="phone" type="tel" inputmode="tel" placeholder="06..." autocomplete="tel">
+<label>السيارة</label><input id="car" placeholder="Dacia Logan"><label>الخدمة</label><select id="service"><option value="">—</option></select>
+<label>ملاحظات</label><textarea id="notes" rows="2"></textarea><input class="hp" id="website" tabindex="-1" autocomplete="off">
+<button class="btn" id="send" onclick="send()">احجز الموعد</button><div class="err" id="err"></div></div></div>
+<div id="done" class="card ok" style="display:none"><div class="big">✅</div><h2>توصلنا بالطلب ديالك</h2><p id="doneTxt"></p><p class="muted">غادي نأكدو معاك الموعد فواتساب.</p></div>
+<div class="card" id="contact"></div>
+</main>
+<script>
+var API='https://script.google.com/macros/s/AKfycbzQiQQht8juXlxLUH6E8KBOtJg3g_HEmfk4944QvNRnB-vQPGigRfV_eAT6ms98IOI6/exec';
+var D=null,T=null,WD=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function el(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function api(fn,arg,ok,fail){
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pub:fn,args:[arg]})})
+    .then(function(r){return r.json()}).then(function(r){if(r.ok)ok(r.result);else fail(r.error)})
+    .catch(function(){fail('ما كاينش الأنترنيت، ولا وقع مشكل. عاود من بعد شوية.')});
+}
+function info(d){
+  el('shop').textContent=d.shopName||'MEMO CARS';if(d.tagline)el('tag').textContent=d.tagline;if(d.note)el('note').textContent=d.note;
+  document.title=(d.shopName||'MEMO CARS')+' - حجز موعد';
+  el('service').innerHTML='<option value="">—</option>'+d.services.map(function(x){return '<option>'+esc(x)+'</option>'}).join('');
+  el('contact').innerHTML=(d.wa?'<a class="btn wa" href="https://wa.me/'+esc(d.wa)+'">واتساب الورشة</a>':'')+
+    d.phones.map(function(n){var s=/^0\d{9}$/.test(n)?n.replace(/(\d{2})(?=\d)/g,'$1 '):n;return '<a class="btn" href="tel:'+esc(n)+'">📞 اتصل: <span dir="ltr">'+esc(s)+'</span></a>'}).join('');
+  if(!d.on||!d.days.length){el('days').innerHTML='<span class="muted">الحجز أونلاين موقوف دابا. تواصل معانا فواتساب.</span>';el('slots').textContent='';el('send').disabled=true;return}
+  el('days').innerHTML=d.days.map(function(x){var t=new Date(x+'T12:00:00');return '<button class="day" data-d="'+x+'" onclick="pick(this.dataset.d)"><small>'+WD[t.getDay()]+'</small><b>'+t.getDate()+'</b><small>'+(t.getMonth()+1)+'/'+t.getFullYear()%100+'</small></button>'}).join('');
+  pick(d.days[0]);
+}
+function pick(d){D=d;T=null;Array.prototype.forEach.call(document.querySelectorAll('.day'),function(b){b.className='day'+(b.dataset.d===d?' on':'')});el('slots').innerHTML='كنقلب على الأوقات...';
+  api('bookSlots',d,function(s){if(D!==d)return;el('slots').innerHTML=s.length?'<div class="slots">'+s.map(function(t){return '<button class="slot" data-t="'+esc(t)+'" onclick="slot(this.dataset.t)">'+esc(t)+'</button>'}).join('')+'</div>':'ما بقاتش البلاصة فهاد النهار. اختار نهار آخر.'},
+    function(e){el('slots').textContent=e})}
+function slot(t){T=t;Array.prototype.forEach.call(document.querySelectorAll('.slot'),function(b){b.className='slot'+(b.dataset.t===t?' on':'')})}
+function send(){el('err').textContent='';if(!D||!T){el('err').textContent='اختار النهار والوقت.';return}
+  el('send').disabled=true;el('send').textContent='...';
+  api('bookSubmit',{name:el('name').value,phone:el('phone').value,car:el('car').value,service:el('service').value,notes:el('notes').value,website:el('website').value,date:D,time:T},
+    function(){el('form').style.display='none';el('done').style.display='block';el('doneTxt').textContent='النهار '+D.split('-').reverse().join('/')+' مع '+T;window.scrollTo(0,0)},
+    function(e){el('err').textContent=e;el('send').disabled=false;el('send').textContent='احجز الموعد'})}
+api('bookInfo',null,info,function(e){el('days').innerHTML='<span class="muted">'+esc(e)+'</span>'});
+</script>
+</body></html>
